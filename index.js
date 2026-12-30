@@ -19,7 +19,7 @@ Initialization and Configuration
 ================================
 */
 
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 8000;
 let isTesting = false;
 let URLS = {
     true: {
@@ -66,6 +66,12 @@ io.on("connection", (socket) => {
         console.log("Client disconnected:", socket.id);
     });
 });
+
+
+app.post('/py', (req, res) => {
+    console.log(req.body)
+    return res.status(200).send("Received")
+})
 
 /*
 ===========
@@ -361,6 +367,8 @@ app.get("/online", async (req, res) => {
         returnurl: returnURL,
         callbackurl: callbackURL,
         cancelurl: cancelURL,
+        tcctype: 'SALS',
+        token_status: 1,
         PaymentExpirationTime: new Date(Date.now() + 3 * 60 * 1000).toISOString(), // 3 minutes from now
         waittime: "180",
         metadata: JSON.stringify({ machine_id: data.machine_id })
