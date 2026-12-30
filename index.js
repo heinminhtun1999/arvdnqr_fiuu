@@ -367,7 +367,7 @@ app.get("/online", async (req, res) => {
         returnurl: returnURL,
         callbackurl: callbackURL,
         cancelurl: cancelURL,
-        tcctype: 'SALS',
+        token_status: 1,
         PaymentExpirationTime: new Date(Date.now() + 3 * 60 * 1000).toISOString(), // 3 minutes from now
         waittime: "180",
         metadata: JSON.stringify({ machine_id: data.machine_id })
